@@ -28,7 +28,7 @@ export function groupDuplicates(files) {
       byName.set(name, path);
       byHash.set(hash, path);
     }
-    return { ...file, original };
+    return { ...file, hash, original: original ? byPath.get(original).path : '' };
   });
   return { rows, duplicates, groups: groups.size };
 }
